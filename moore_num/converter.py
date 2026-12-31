@@ -133,6 +133,8 @@ SCALES = {"tus": 1000, "milyõ": 1_000_000, "milyar": 1_000_000_000}
 
 def text_to_num(text: str, is_money: bool = False) -> int:
     text = text.lower().strip()
+    if not text:
+        raise ValueError(f"No Mooré number found in {text!r}")
     if text.startswith("-"):
         return -text_to_num(text[1:], is_money=is_money)
     if is_money:

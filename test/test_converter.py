@@ -142,6 +142,12 @@ class TestMooreConverter(unittest.TestCase):
         with self.assertRaises(ValueError):
             text_to_num("ye la tãmb a bonjour", is_money=True)
 
+    def test_missing_money_amount(self):
+        for text in ("", " \t\n", "-", "- "):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    text_to_num(text, is_money=True)
+
     def test_round_trip(self):
         """Every number must read back to itself, in plain and money mode."""
         import random
